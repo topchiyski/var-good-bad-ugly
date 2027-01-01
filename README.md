@@ -1,8 +1,12 @@
+<p align="center"><img src="docs/assets/var-good-bad-ugly-banner.svg" width="100%" alt="var-good-bad-ugly: open scissors in the shape of the letter V. It cuts both ways."></p>
+
 # `var`: The Good, the Bad and the Ugly
 
 [![CI](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml)
 
-This repository is a complementary resource to my LinkedIn article [Why Your Java `var` Code Fails Code Review](https://www.linkedin.com/pulse/why-your-java-var-code-fails-review-stoyan-topchiyski-xwome). It contains runnable Java 25 examples of where `var` helps, where it hurts, and where it infers a surprising type.
+This is the code behind my LinkedIn article [Why Your Java `var` Code Fails Code Review](https://www.linkedin.com/pulse/why-your-java-var-code-fails-review-stoyan-topchiyski-xwome).
+
+The repository contains runnable Java 25 examples of where `var` helps, where it hurts, and where it infers a surprising type.
 
 Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is the version that was current when the article was published.
 
@@ -57,10 +61,20 @@ On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
 .\mvnw.cmd clean test
 ```
 
-## Contact
+## About the author
 
-For questions or feedback, contact me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/).
+I'm **Stoyan Topchiyski**, a test automation engineer and the creator of [**Kalinka**](https://github.com/topchiyski/kalinka), a free, open source place to learn testing.
+
+Questions, ideas, or something I got wrong? Write to me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/). All my work and all my accounts are on [my GitHub page](https://github.com/topchiyski).
+
+**More of my repositories**
+
+<p>
+  <a href="https://github.com/topchiyski/playwright-maistor"><img src="https://raw.githubusercontent.com/topchiyski/playwright-maistor/main/docs/assets/maistor-banner.svg" width="32%" alt="playwright maistor"></a>
+  <a href="https://github.com/topchiyski/istqb-hello-world"><img src="https://raw.githubusercontent.com/topchiyski/istqb-hello-world/main/docs/assets/istqb-hello-world-banner.svg" width="32%" alt="testing hello world"></a>
+  <a href="https://github.com/topchiyski/java-httpclient"><img src="https://raw.githubusercontent.com/topchiyski/java-httpclient/main/docs/assets/java-httpclient-banner.svg" width="32%" alt="built-in httpclient"></a>
+</p>
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
