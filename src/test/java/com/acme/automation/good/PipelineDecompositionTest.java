@@ -32,8 +32,8 @@ class PipelineDecompositionTest {
      * Bad: one monolithic chain; a failure doesn't show which step went wrong.
      */
     @Test
-    void verifyTopError_JuniorTrap_MonolithicChain() {
-        // JUNIOR TRAP: Chaining everything into a single statement just to avoid
+    void verifyTopError_Trap_MonolithicChain() {
+        // TRAP: Chaining everything into a single statement just to avoid
         // declaring intermediate Map<String, Long> and Optional<Map.Entry<String, Long>> types.
         assertThat(
                 fetchLogs().stream()
@@ -49,7 +49,7 @@ class PipelineDecompositionTest {
      * Good: named intermediate steps, each of which can be inspected and asserted on.
      */
     @Test
-    void verifyTopError_SeniorPattern_NamedCheckpointsWithVar() {
+    void verifyTopError_Fix_NamedCheckpointsWithVar() {
         var auditLogs = fetchLogs();
 
         // Step 1: Inferred Map<String, Long> enables instant inspection & descriptive assertion

@@ -25,7 +25,7 @@ class PrimitiveOverloadTrapTest {
      * Trap: an {@code int} from {@code var} calls {@link List#remove(int)} (by index), not remove by value.
      */
     @Test
-    void numericOverloadTrap_Junior_RemoveByIndexExplosion() {
+    void numericOverloadTrap_RemoveByIndexExplosion() {
         var statusCodes = new ArrayList<>(List.of(200, 404, 500));
 
         // TRAP: Changing 'Integer codeToRemove = 200;' to 'var codeToRemove = 200;'
@@ -41,7 +41,7 @@ class PrimitiveOverloadTrapTest {
      * Fix: explicit {@code byte}, literal suffixes, and {@link Integer#valueOf(int)} to remove by value.
      */
     @Test
-    void numericOverloadSafe_SeniorPattern_ExplicitPrimitivesAndBoxedRemoval() {
+    void numericOverloadFix_ExplicitPrimitivesAndBoxedRemoval() {
         // Rule 1: Keep explicit 'byte' and 'short' declarations
         // because integer literals with 'var' always infer 'int'.
         byte expectedFlag = 0x01;
