@@ -4,13 +4,15 @@
 
 [![CI](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml)
 
+**Where Java `var` helps, hurts and infers surprising types.**
+
 This is the code behind my LinkedIn article [Why Your Java `var` Code Fails Code Review](https://www.linkedin.com/pulse/why-your-java-var-code-fails-review-stoyan-topchiyski-xwome).
 
 The repository contains runnable Java 25 examples of where `var` helps, where it hurts, and where it infers a surprising type.
 
-Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is the version that was current when the article was published.
+Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` is the version it describes now.
 
-## Setup
+## Start here
 
 - JDK 25 or later
 - Internet access on the first run to download Maven and dependencies
@@ -18,7 +20,25 @@ Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is t
 
 The Maven Wrapper downloads Maven automatically; a separate Maven installation is not required.
 
-## What's Inside
+Run all tests:
+```bash
+./mvnw clean test
+```
+
+Expected result: `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
+
+Run one example:
+```bash
+./mvnw test -Dtest=PrimitiveOverloadTrapTest
+```
+
+On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+## What's inside
 
 | File | Shows |
 |---|---|
@@ -33,32 +53,16 @@ The Maven Wrapper downloads Maven automatically; a separate Maven installation i
 | `test/.../ugly/CompileTimeTrapTest.java` | Runs javac on snippets to prove which traps compile silently and which are rejected |
 | `test/.../mechanics/BytecodeParityTest.java` | Runs javap and asserts both `BytecodeParityDemo` methods compile to identical bytecode |
 
-Each example puts the problem (`BAD`, `TRAP`, `JUNIOR TRAP`) next to the fix (`GOOD`, `FIX`, `SENIOR PATTERN`). `CompileTimeTrapTest` and `BytecodeParityTest` check the compile-time and bytecode claims automatically. `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
+Each example puts the problem (`BAD`, `TRAP`, `JUNIOR TRAP`) next to the fix (`GOOD`, `FIX`, `SENIOR PATTERN`). `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
 
-## Running
+## How it is tested
 
-Run all tests:
-```bash
-./mvnw clean test
-```
+Every push to `main` and every pull request runs all the tests on Linux and Windows. `CompileTimeTrapTest` and `BytecodeParityTest` check the compile-time and bytecode claims automatically.
 
-Expected result: `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
-
-Run one example:
-```bash
-./mvnw test -Dtest=PrimitiveOverloadTrapTest
-```
-
-`BytecodeParityTest` checks the bytecode automatically. To compare it yourself:
+To compare the bytecode yourself:
 ```bash
 ./mvnw compile
 javap -v -c target/classes/com/acme/mechanics/BytecodeParityDemo.class
-```
-
-On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
-
-```powershell
-.\mvnw.cmd clean test
 ```
 
 ## About the author
