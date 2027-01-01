@@ -1,12 +1,18 @@
+<p align="center"><img src="docs/assets/var-good-bad-ugly-banner.svg" width="100%" alt="var-good-bad-ugly: open scissors in the shape of the letter V. It cuts both ways."></p>
+
 # `var`: The Good, the Bad and the Ugly
 
 [![CI](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/var-good-bad-ugly/actions/workflows/ci.yml)
 
-This repository is a complementary resource to my LinkedIn article [Why Your Java `var` Code Fails Code Review](https://www.linkedin.com/pulse/why-your-java-var-code-fails-review-stoyan-topchiyski-xwome). It contains runnable Java 25 examples of where `var` helps, where it hurts, and where it infers a surprising type.
+**Where Java `var` helps, hurts and infers surprising types.**
 
-Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is the version that was current when the article was published.
+This is the code behind my LinkedIn article [Why Your Java `var` Code Fails Code Review](https://www.linkedin.com/pulse/why-your-java-var-code-fails-review-stoyan-topchiyski-xwome).
 
-## Setup
+The repository contains runnable Java 25 examples of where `var` helps, where it hurts, and where it infers a surprising type.
+
+Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` is the version it describes now.
+
+## Start here
 
 - JDK 25 or later
 - Internet access on the first run to download Maven and dependencies
@@ -14,7 +20,25 @@ Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is t
 
 The Maven Wrapper downloads Maven automatically; a separate Maven installation is not required.
 
-## What's Inside
+Run all tests:
+```bash
+./mvnw clean test
+```
+
+Expected result: `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
+
+Run one example:
+```bash
+./mvnw test -Dtest=PrimitiveOverloadTrapTest
+```
+
+On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+## What's inside
 
 | File | Shows |
 |---|---|
@@ -29,38 +53,32 @@ The Maven Wrapper downloads Maven automatically; a separate Maven installation i
 | `test/.../ugly/CompileTimeTrapTest.java` | Runs javac on snippets to prove which traps compile silently and which are rejected |
 | `test/.../mechanics/BytecodeParityTest.java` | Runs javap and asserts both `BytecodeParityDemo` methods compile to identical bytecode |
 
-Each example puts the problem (`BAD`, `TRAP`, `JUNIOR TRAP`) next to the fix (`GOOD`, `FIX`, `SENIOR PATTERN`). `CompileTimeTrapTest` and `BytecodeParityTest` check the compile-time and bytecode claims automatically. `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
+Each example puts the problem (`BAD`, `TRAP`, `JUNIOR TRAP`) next to the fix (`GOOD`, `FIX`, `SENIOR PATTERN`). `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
 
-## Running
+## How it is tested
 
-Run all tests:
-```bash
-./mvnw clean test
-```
+Every push to `main` and every pull request runs all the tests on Linux and Windows. `CompileTimeTrapTest` and `BytecodeParityTest` check the compile-time and bytecode claims automatically.
 
-Expected result: `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
-
-Run one example:
-```bash
-./mvnw test -Dtest=PrimitiveOverloadTrapTest
-```
-
-`BytecodeParityTest` checks the bytecode automatically. To compare it yourself:
+To compare the bytecode yourself:
 ```bash
 ./mvnw compile
 javap -v -c target/classes/com/acme/mechanics/BytecodeParityDemo.class
 ```
 
-On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
+## About the author
 
-```powershell
-.\mvnw.cmd clean test
-```
+I'm **Stoyan Topchiyski**, a test automation engineer and the creator of [**Kalinka**](https://github.com/topchiyski/kalinka), a free, open source place to learn testing.
 
-## Contact
+Questions, ideas, or something I got wrong? Write to me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/). All my work and all my accounts are on [my GitHub page](https://github.com/topchiyski).
 
-For questions or feedback, contact me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/).
+**More of my repositories**
+
+<p>
+  <a href="https://github.com/topchiyski/playwright-maistor"><img src="https://raw.githubusercontent.com/topchiyski/playwright-maistor/main/docs/assets/maistor-banner.svg" width="32%" alt="playwright maistor"></a>
+  <a href="https://github.com/topchiyski/istqb-hello-world"><img src="https://raw.githubusercontent.com/topchiyski/istqb-hello-world/main/docs/assets/istqb-hello-world-banner.svg" width="32%" alt="testing hello world"></a>
+  <a href="https://github.com/topchiyski/java-httpclient"><img src="https://raw.githubusercontent.com/topchiyski/java-httpclient/main/docs/assets/java-httpclient-banner.svg" width="32%" alt="built-in httpclient"></a>
+</p>
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
