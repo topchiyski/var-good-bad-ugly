@@ -39,7 +39,7 @@ class ReadabilityAndScopeTest {
         return new OrderBatchResult(200, id);
     }
 
-    // Descriptive helper names (senior pattern)
+    // Descriptive helper names (fix)
 
     /**
      * Builds a locator for a test id.
@@ -94,8 +94,8 @@ class ReadabilityAndScopeTest {
      * collection is a {@link HashSet}, which has no defined order.
      */
     @Test
-    void scopeLeakage_JuniorTrap_DeclaredFarFromUse() {
-        // JUNIOR TRAP: declared at the top of the test...
+    void scopeLeakage_Trap_DeclaredFarFromUse() {
+        // TRAP: declared at the top of the test...
         var auditIds = new HashSet<>(fetchIds());
 
         var checkoutBtnLocator = buildTestIdLocator("checkout-btn");
@@ -115,7 +115,7 @@ class ReadabilityAndScopeTest {
      * Good: declare the {@code var} next to its use, with a type that keeps insertion order.
      */
     @Test
-    void scopeLeakage_SeniorPattern_TightScopeOrderedType() {
+    void scopeLeakage_Fix_TightScopeOrderedType() {
         var orderedAuditIds = new ArrayList<>(fetchIds());
         orderedAuditIds.add("FINAL_AUDIT_ORDER");
 

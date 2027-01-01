@@ -40,7 +40,7 @@ class IntersectionTypeTrapTest {
         assertThat(List.of(asSerializable, asComparable, asConstable, asConstantDesc))
                 .containsOnly("hello");
 
-        // JUNIOR TRAP: Wrapping that inferred list in an ArrayList prevents adding Map or Object later!
+        // TRAP: Wrapping that inferred list in an ArrayList prevents adding Map or Object later!
         // CompileTimeTrapTest compiles both commented lines below and asserts they are rejected.
         var fuzzInputs = new ArrayList<>(List.of("hello", 1, 2.0));
         // fuzzInputs.add(Map.of("malformed", true)); // <-- COMPILE ERROR: Map is not Comparable!
@@ -52,8 +52,8 @@ class IntersectionTypeTrapTest {
      * Fix: an explicit {@code <Object>} type witness makes the list accept any element.
      */
     @Test
-    void heterogeneousFuzzData_SeniorPattern_ExplicitTypeWitness() {
-        // SENIOR PATTERN: Provide an explicit <Object> type witness on the right-hand factory
+    void heterogeneousList_Fix_ExplicitTypeWitness() {
+        // FIX: Provide an explicit <Object> type witness on the right-hand factory
         // so 'var' infers ArrayList<Object>.
         var safeFuzzInputs = new ArrayList<>(List.<Object>of("hello", 1, 2.0));
 

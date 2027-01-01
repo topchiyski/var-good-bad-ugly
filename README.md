@@ -53,7 +53,7 @@ On Windows, use `.\mvnw.cmd` instead of `./mvnw`, for example:
 | `test/.../ugly/CompileTimeTrapTest.java` | Runs javac on snippets to prove which traps compile silently and which are rejected |
 | `test/.../mechanics/BytecodeParityTest.java` | Runs javap and asserts both `BytecodeParityDemo` methods compile to identical bytecode |
 
-Each example puts the problem (`BAD`, `TRAP`, `JUNIOR TRAP`) next to the fix (`GOOD`, `FIX`, `SENIOR PATTERN`). `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
+Each example puts the problem (`BAD`, `TRAP`) next to the fix (`GOOD`, `FIX`). `TestMocks` provides simple stand-ins for Selenium and RestAssured so everything runs without a browser or server; don't treat them as a reference for the real APIs.
 
 ## How it is tested
 

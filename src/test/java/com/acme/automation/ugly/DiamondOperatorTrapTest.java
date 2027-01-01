@@ -24,7 +24,7 @@ class DiamondOperatorTrapTest {
      * Trap: {@code var} with {@code new ArrayList<>()} accepts anything and fails at runtime.
      */
     @Test
-    void diamondOperatorTrap_Junior_SilentlyInfersObject() {
+    void diamondOperatorTrap_SilentlyInfersObject() {
         // TRAP: Pairing 'var' with empty '<>' provides zero type constraints,
         // causing javac to fall back to ArrayList<Object>!
         var activeElements = new ArrayList<>();
@@ -46,7 +46,7 @@ class DiamondOperatorTrapTest {
      * Fix: supply the type on the right-hand side or through a typed constructor argument.
      */
     @Test
-    void diamondOperatorSafe_SeniorPattern_ExplicitRhsOrConstructorArg() {
+    void diamondOperatorFix_ExplicitRhsOrConstructorArg() {
         // Option 1: Put the explicit generic type on the right-hand constructor
         var safeElements = new ArrayList<WebElement>();
         safeElements.add(driver.findElement(By.id("row-1")));
