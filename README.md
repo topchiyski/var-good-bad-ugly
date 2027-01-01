@@ -14,7 +14,7 @@ Tag [`v1.0.0`](https://github.com/topchiyski/var-good-bad-ugly/tree/v1.0.0) is t
 
 ## Start here
 
-- JDK 25 or later
+- **JDK 25**, the latest long-term support (LTS) release. This project is built and tested on JDK 25 only and moves on with the next LTS release.
 - Internet access on the first run to download Maven and dependencies
 - On Windows, set `JAVA_HOME` to your JDK installation directory
 
